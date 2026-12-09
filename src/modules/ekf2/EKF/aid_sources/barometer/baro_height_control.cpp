@@ -231,6 +231,7 @@ void Ekf::stopBaroHgtFusion()
 
 		_control_status.flags.baro_hgt = false;
 
+		_avesaid_status_sub.update(&avesaid_status); // AvesAID: refresh before read-modify-write
 		avesaid_status.flag_height_source_baro_enabled = false; // AvesAID: AvesAID_status
 		avesaid_status.timestamp = hrt_absolute_time(); // AvesAID: AvesAID_status
 		_avesaid_status_pub.publish(avesaid_status); // AvesAID: AvesAID_status

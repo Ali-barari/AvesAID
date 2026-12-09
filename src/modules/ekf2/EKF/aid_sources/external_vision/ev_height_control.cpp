@@ -276,6 +276,7 @@ void Ekf::stopEvHgtFusion()
 
 		_control_status.flags.ev_hgt = false;
 
+		_avesaid_status_sub.update(&avesaid_status); // AvesAID: refresh before read-modify-write
 		avesaid_status.flag_height_source_slam_enabled = false; // AvesAID: AVESAID_STATUS
 		avesaid_status.timestamp = hrt_absolute_time(); // AvesAID: AVESAID_STATUS
 		_avesaid_status_pub.publish(avesaid_status); // AvesAID: AVESAID_STATUS
